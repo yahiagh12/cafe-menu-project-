@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Passer une commande</title>
+    <link rel="stylesheet" href="/css/commande.css">
+</head>
+<body>
+
+<div th:if="${erreur}" style="color: red;">
+    <p th:text="${erreur}"></p>
+</div>
+
+<h2>Passer une commande</h2>
+
+<form th:action="@{/commandes}" method="post">
+    <div th:each="produit : ${produits}" style="margin-bottom: 15px; padding: 10px; border: 1px solid #ddd;">
+        <input type="checkbox" name="produitsSelectionnes" th:value="${produit.id}" />
+        <span th:text="|${produit.nom} - ${produit.prix}€|"></span>
+        <div style="margin-top: 5px;">
+            Quantité:
+            <input type="number" th:name="${'quantite__' + produit.id}" value="1" min="1" style="width: 50px;" />
+        </div>
+    </div>
+    <div class="submit-btn">
+    <button type="submit" style="padding: 8px 15px; background: #4CAF50; color: white; border: none;">
+        Envoyer la commande
+    </button>
+    </div>
+</form>
+
+<div class="user-actions">
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn-secondary">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </button>
+    </form>
+
+</div>
+<a th:href="@{/commandes/historique-receipts}" class="history-btn">
+    <i class="fas fa-history"></i> Historique
+</a>
+</body>
+</html>
+
+

@@ -1,0 +1,166 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="_csrf" th:content="${_csrf.token}"/>-->
+<!--    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>-->
+<!--    <title>My Rewards</title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <style>-->
+<!--        .points-header {-->
+<!--            background-color: #6a4c93;-->
+<!--            color: white;-->
+<!--            padding: 20px;-->
+<!--            border-radius: 8px;-->
+<!--            margin-bottom: 30px;-->
+<!--        }-->
+<!--        .points-count {-->
+<!--            font-size: 3rem;-->
+<!--            font-weight: bold;-->
+<!--        }-->
+<!--        .rewards-table {-->
+<!--            width: 100%;-->
+<!--            margin-top: 20px;-->
+<!--        }-->
+<!--        .rewards-table th {-->
+<!--            background-color: #6a4c93;-->
+<!--            color: white;-->
+<!--            padding: 12px;-->
+<!--        }-->
+<!--        .rewards-table td {-->
+<!--            padding: 12px;-->
+<!--            border-bottom: 1px solid #ddd;-->
+<!--        }-->
+<!--        .rewards-table tr:nth-child(even) {-->
+<!--            background-color: #f2f2f2;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="container py-5">-->
+<!--    &lt;!&ndash; Points Display &ndash;&gt;-->
+<!--    <div class="points-header text-center">-->
+<!--        <h1>Your Loyalty Points</h1>-->
+<!--        <div class="points-count" th:text="${user.loyaltyPoints} + ' points'">0 points</div>-->
+<!--        <p>Earn more points with every purchase!</p>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Rewards Table &ndash;&gt;-->
+<!--    <h2>Available Rewards</h2>-->
+<!--    <table class="rewards-table">-->
+<!--        <thead>-->
+<!--        <tr>-->
+<!--            <th>Reward</th>-->
+<!--            <th>Description</th>-->
+<!--            <th>Points Required</th>-->
+<!--            <th>Action</th>-->
+<!--        </tr>-->
+<!--        </thead>-->
+<!--        <tbody>-->
+<!--        <tr th:each="reward : ${rewards}">-->
+<!--            <td th:text="${reward.name}">Free Coffee</td>-->
+<!--            <td th:text="${reward.description}">Medium coffee</td>-->
+<!--            <td th:text="${reward.pointsRequired}">100</td>-->
+<!--            <td>-->
+<!--                <button th:disabled="${user.loyaltyPoints} < ${reward.pointsRequired}"-->
+<!--                        class="btn btn-sm btn-success"-->
+<!--                        th:onclick="'redeemReward(' + ${reward.id} + ')'">-->
+<!--                    Redeem-->
+<!--                </button>-->
+<!--            </td>-->
+<!--        </tr>-->
+<!--        </tbody>-->
+<!--    </table>-->
+<!--</div>-->
+
+<!--<script th:inline="javascript">-->
+<!--    /*<![CDATA[*/-->
+<!--    function redeemReward(rewardId) {-->
+<!--        if(confirm('Are you sure you want to redeem this reward?')) {-->
+<!--            // Get CSRF token from meta tag-->
+<!--            const csrfToken = document.querySelector('meta[name="_csrf"]').content;-->
+<!--            const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;-->
+
+<!--            const headers = new Headers();-->
+<!--            headers.append('Content-Type', 'application/json');-->
+<!--            headers.append(csrfHeader, csrfToken);-->
+
+<!--            fetch('/loyalty/redeem?rewardId=' + rewardId, {-->
+<!--                method: 'POST',-->
+<!--                headers: headers,-->
+<!--                credentials: 'include'  // Important for session cookies-->
+<!--            })-->
+<!--            .then(response => {-->
+<!--                if(response.ok) {-->
+<!--                    alert('Reward redeemed successfully!');-->
+<!--                    window.location.reload();-->
+<!--                } else {-->
+<!--                    throw new Error('Failed to redeem reward');-->
+<!--                }-->
+<!--            })-->
+<!--            .catch(error => {-->
+<!--                alert(error.message);-->
+<!--            });-->
+<!--        }-->
+<!--    }-->
+<!--    /*]]>*/-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <title>My Rewards</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/rewards.css}">
+</head>
+<body>
+<div class="container py-5">
+    <!-- Points Display -->
+    <div class="points-header text-center">
+        <h1>Your Loyalty Points</h1>
+        <div class="points-count" th:text="${user.loyaltyPoints} + ' points'">0 points</div>
+        <p>Earn more points with every purchase!</p>
+    </div>
+
+    <!-- Rewards Table -->
+    <h2>Available Rewards</h2>
+    <table class="rewards-table">
+        <thead>
+        <tr>
+            <th>Reward</th>
+            <th>Description</th>
+            <th>Points Required</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="reward : ${rewards}">
+            <td th:text="${reward.name}">Free Coffee</td>
+            <td th:text="${reward.description}">Medium coffee</td>
+            <td th:text="${reward.pointsRequired}">100</td>
+            <td>
+                <button th:disabled="${user.loyaltyPoints} < ${reward.pointsRequired}"
+                        class="btn btn-sm btn-redeem"
+                        th:onclick="'redeemReward(' + ${reward.id} + ')'">
+                    Redeem
+                </button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- JavaScript -->
+<script th:src="@{/js/rewards.js}"></script>
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

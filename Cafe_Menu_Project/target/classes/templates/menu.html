@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Menu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css">
+</head>
+<body>
+<header class="header">
+    <h1 class="restaurant-name">Le Bon Appétit</h1>
+    <div sec:authorize="isAuthenticated()" class="user-status">
+        <span sec:authentication="name"></span> |
+<!--        <a th:href="@{/logout}" class="logout-link">Déconnexion</a>-->
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="logout-link" style="background:none; border:none; padding:0; font: inherit; cursor:pointer;">
+                Déconnexion
+            </button>
+        </form>
+
+
+    </div>
+</header>
+
+<main class="menu-container">
+    <h2 class="menu-title">Notre Menu</h2>
+    <div class="products-grid">
+        <div th:each="produit : ${produits}" class="product-card">
+            <div class="product-image-container">
+                <img th:src="@{'/images/products/' + ${produit.imageUrl}}"
+                     th:alt="${produit.nom}"
+                     class="product-image"
+                     onerror="this.onerror=null;this.src='/images/placeholder.jpg'">
+            </div>
+            <div class="product-info">
+                <h3 class="product-name" th:text="${produit.nom}"></h3>
+                <p class="product-price" th:text="|${produit.prix}€|"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <a th:href="@{/commande}" class="order-button">
+            <i class="bi bi-cart-plus"></i> Commander maintenant
+        </a>
+
+        <!-- Rewards button - only for logged in users -->
+        <a sec:authorize="isAuthenticated()"
+           th:href="@{/loyalty/rewards}"
+           class="rewards-button">
+            <i class="bi bi-gift"></i> Mes Récompenses
+        </a>
+
+        <!-- Login button - only for anonymous users -->
+        <a sec:authorize="!isAuthenticated()"
+           th:href="@{/login}"
+           class="login-button">
+            <i class="bi bi-box-arrow-in-right"></i> Connectez-vous
+        </a>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© <span th:text="${#dates.year(#dates.createNow())}"></span> Le Bon Appétit. Tous droits réservés.</p>
+</footer>
+</body>
+</html>

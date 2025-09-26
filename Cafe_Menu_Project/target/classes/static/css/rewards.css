@@ -1,0 +1,86 @@
+/* Variables */
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #2E7D32;
+    --success-color: #28a745;
+    --text-color: #333;
+    --border-color: #ddd;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+}
+
+/* Points Header */
+.points-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.points-count {
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Rewards Table */
+.rewards-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.rewards-table th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.rewards-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rewards-table tr:nth-child(even) {
+    background-color: var(--secondary-color);
+}
+
+.rewards-table tr:hover {
+    background-color: rgba(0,0,0,0.03);
+}
+
+/* Buttons */
+.btn-redeem {
+    background-color: var(--success-color);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-redeem:hover {
+    filter: brightness(90%);
+}
+
+.btn-redeem:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .points-count {
+        font-size: 2.5rem;
+    }
+
+    .rewards-table {
+        display: block;
+        overflow-x: auto;
+    }
+}

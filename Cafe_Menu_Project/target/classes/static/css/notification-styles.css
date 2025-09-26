@@ -1,0 +1,51 @@
+/* notification-styles.css */
+body {
+    font-family: Arial, sans-serif;
+}
+
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    z-index: 1000;
+}
+
+#notification-message {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease;
+    position: relative;
+    background: #4CAF50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#notification-message.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification-close {
+    position: relative;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.notification-content {
+    flex-grow: 1;
+}
+
+.notification-error {
+    background: #f44336;
+}

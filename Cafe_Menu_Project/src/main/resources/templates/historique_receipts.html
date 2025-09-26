@@ -1,0 +1,90 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Historique des Reçus</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>Historique de vos Reçus</h1>-->
+
+<!--<table border="1">-->
+<!--    <thead>-->
+<!--    <tr>-->
+<!--        <th>ID Commande</th>-->
+<!--        <th>Montant Total (€)</th>-->
+<!--        <th>Date</th>-->
+<!--        <th>Détails</th>-->
+<!--    </tr>-->
+<!--    </thead>-->
+<!--    <tbody>-->
+<!--    <tr th:each="receipt : ${receipts}">-->
+<!--        <td th:text="${receipt.commande.id}"></td>-->
+<!--        <td th:text="${receipt.totalAmount}"></td>-->
+<!--        <td th:text="${#temporals.format(receipt.date, 'dd/MM/yyyy HH:mm')}"></td>-->
+<!--        <td>-->
+<!--            <a th:href="@{/commandes/receipts/{id}(id=${receipt.commande.id})}">Voir le reçu</a>-->
+<!--        </td>-->
+<!--    </tr>-->
+<!--    </tbody>-->
+<!--</table>-->
+
+<!--<a href="/menu">Retour au menu</a>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:background="http://www.w3.org/1999/xhtml" xmlns:color="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Historique des Reçus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/commande.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="order-container">
+    <header class="header">
+        <h1 class="restaurant-name">Historique de vos Reçus</h1>
+    </header>
+    <div class="receipts-container">
+        <div class="receipts-table">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID Commande</th>
+                    <th>Montant Total</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="receipt : ${receipts}">
+                    <td th:text="${receipt.commande.id}"></td>
+                    <td th:text="|${receipt.totalAmount} €|"></td>
+                    <td th:text="${#temporals.format(receipt.date, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td>
+                        <a th:href="@{/commandes/receipts/{id}(id=${receipt.commande.id})}"
+                           class="details-btn">
+                            <i class="fas fa-file-invoice"></i> Détails
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="action-buttons">
+            <a th:href="@{/menu}" class="back-button">
+                <i class="fas fa-arrow-left"></i> Retour au menu
+            </a>
+        </div>
+        <div class="user-status" sec:authorize="isAuthenticated()">
+            <span sec:authentication="name"></span>
+            <a th:href="@{/logout}" method="post" class="btn-secondary">Déconnexion</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
